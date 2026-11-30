@@ -9,6 +9,13 @@
 - **Struktura a pravidla projektu (2026-10-16):** Tomáš dodal pravidla (Playwright + TypeScript, DRY, `src/pages|helpers|utils|data|config`, `requirements/` s user stories). Upravená verze půjde do `CLAUDE.md` repa. Odchylky od šablony: tři workflow podle času místo `tests.yml` na push, k tomu `docs/`, `CLAUDE.md`, `.mcp.json`, šablona bug reportu.
 - **Nález (neověřeno v prohlížeči):** úvodní stránka načítá Google tag `GT-KFT2ZZ39` (Site Kit) a v HTML není žádný cookie banner ani režim souhlasu. Ověřit v prohlížeči.
 
+### Stav 2026-11-30: návrh zkoušky kontrolorů textu
+
+- Nový plán `docs/checker-eval-plan.md`: zkouška AI kontrolorů `listening-checker` a `fact-checker` nasazenými chybami. Je to návrh a čeká na Tomášovo schválení (milník M0 v plánu). Soubor zatím není commitnutý.
+- Zkušební běhy z 2026-11-30 jsou popsané v plánu v oddílu „Co je ověřeno“. V repozitáři kvůli tomu nevznikl žádný kód ani nová složka.
+- Plán prošel jednou nezávislou kontrolou jiným agentem (Opus); její nálezy jsou zapracované. Pravidlo vyhodnocení z plánu dává na pěti zkušebních výstupech výsledky uvedené v příloze B (ověřeno jednorázovým skriptem mimo repozitář).
+- Další krok: Tomáš projde M0 (devět rozhodnutí), potom M1 v nové session podle oddílu „Jak s plánem pracovat“.
+
 ### Stav 2026-10-22: denní běh v GitHub Actions
 
 - Push z 2026-10-20 proběhl (`main` = `origin/main`, ověřeno), zápis „push čeká na OK“ níže už neplatí.
