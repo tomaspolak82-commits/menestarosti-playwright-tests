@@ -83,9 +83,15 @@ Security checks and visitor statistics are NOT in this public repo (private repo
 3. Reuse existing locators, helpers and data; create new ones only where missing, in the right place.
 4. Run affected tests (`npx playwright test <path>`) and `npm run check`; report exact results.
 
+## Verification
+
+- After every change: `npm run check` (typecheck + lint, about 4 s).
+- One test: `npx playwright test <file>:<line> --project=desktop-chrome -g "<part of the title>"` (about 15 s; verified 2026-12-02). Tests hit the live site: while working, run the affected tests in one project first, the other projects only before done.
+- Whole suites: `npm run test:smoke`, `npm run test:full`, `npm test` (556 tests in all projects). Smoke runs daily in GitHub Actions (`smoke.yml`); run whole suites locally only when needed.
+
 ## Definition of done (test)
 
-- References US and AK; passes in all five projects; proven to fail against an intentional fault (show it);
+- References US and AK; passes in all five browser projects (request checks: in the `api` project, see "Browser vs. request checks"); proven to fail against an intentional fault (show it);
   follows the rules above; `npm run check` passes; Tomáš approved the expected result.
 
 ## DRY check after every change
