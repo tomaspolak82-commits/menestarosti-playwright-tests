@@ -4,6 +4,8 @@ export const pages = {
   articles: '/clanky/',
   games: '/hry-pro-senior/',
   puzzle: '/skladaci-puzzle/',
+  // Since 2026-12 the games page links to this WordPress page, not to the poznej-podvod subdomain.
+  scamGame: '/poznej-podvod/',
   downloads: '/materialy-ke-stazeni/',
   about: '/about-us/',
   contact: '/kontakty/',

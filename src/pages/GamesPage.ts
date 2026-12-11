@@ -10,5 +10,5 @@ export class GamesPage extends BasePage {
   // CSS attribute selectors: both game links have the same or no distinctive text ("SPUSTIT HRU"),
   // only their target address tells them apart.
   readonly puzzleLink: Locator = this.page.getByRole('main').locator(`a[href="${new URL(games.puzzle.path, settings.baseURL).href}"]`);
-  readonly scamGameLink: Locator = this.page.getByRole('main').locator(`a[href="${games.scamGame.url}"]`);
+  readonly scamGameLink: Locator = this.page.getByRole('main').locator(`a[href="${new URL(pages.scamGame, settings.baseURL).href}"]`);
 }

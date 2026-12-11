@@ -6,8 +6,10 @@ import { site } from '../../config/data/site';
 import { settings } from '../../config/settings';
 import { measureMedian, type PageSpeedResult } from '../../helpers/pagespeed';
 import { politeGet, politeHead } from '../../helpers/polite-request';
+import { reportWarning } from '../../helpers/report';
 import { collectSitePaths } from '../../helpers/site-urls';
 import { extractImageUrls } from '../../utils/html';
+import { imageSizeCheck, isMeasured, isUnverified } from '../../utils/sizes';
 
 // A trace could record the PageSpeed request URL, which contains the API key.
 // Playwright allows this option only for the whole file.
@@ -55,10 +57,13 @@ test.describe('US-003: Image sizes', { tag: '@full' }, () => {
       const html = await (await politeGet(request, path)).text();
       for (const src of extractImageUrls(html)) images.add(new URL(src, settings.baseURL).href);
     }
+    // No silent zero: an image without a usable Content-Length is reported as unverified, the others are still checked.
+    const checks = [];
     for (const image of images) {
       const response = await politeHead(request, image);
-      const size = Number(response.headers()['content-length'] ?? 0);
-      expect.soft(size, image).toBeLessThanOrEqual(perf.maxImageBytes);
+      checks.push(imageSizeCheck(image, response.status(), response.headers()['content-length']));
     }
+    for (const image of checks.filter(isMeasured)) expect.soft(image.bytes, image.url).toBeLessThanOrEqual(perf.maxImageBytes);
+    reportWarning('image size not verified', checks.filter(isUnverified).map((image) => image.unverified));
   });
 });
