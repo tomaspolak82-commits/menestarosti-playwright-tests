@@ -34,7 +34,7 @@ flowchart TB
 
     subgraph KEYS["🔑 Klíče a nastavení"]
         SEC["<b>GitHub Secrets</b><br/>PAGESPEED_API_KEY"]
-        ENV["<b>src/config/.env</b><br/>jen lokálně, není v Gitu"]
+        ENV["<b>src/config/.env</b><br/>jen BASE_URL, není v Gitu<br/>klíč na počítači z Bitwarden<br/>Secrets Manageru (bws-run)"]
     end
 
     SET["⚙️ <b>settings.ts</b><br/>BASE_URL + PAGESPEED_API_KEY<br/>chybí-li hodnota, test hned skončí<br/>s jasnou zprávou"]
@@ -126,12 +126,22 @@ src/pages/           jak se web ovládá: stránky a jejich prvky (Page Objecty)
 src/helpers/         společné kroky přes více stránek
 src/utils/           pomocné funkce bez prohlížeče
 src/config/data/     očekávané texty, testovací data a adresy stránek (pages.ts)
-src/config/          nastavení prostředí (.env, .env.example)
+src/config/          nastavení prostředí (.env jen s BASE_URL, .env.example)
 src/tests/           co se testuje, rozdělené podle oblastí webu
 .github/workflows/   kdy se testy spouštějí (denní test hotový, další se připravují)
 ```
 
 Každá informace je v projektu jen jednou. Když se na webu změní třeba text tlačítka, opravuje se na jediném místě. Pravidla, jak se testy píšou, jsou v [CLAUDE.md](CLAUDE.md).
+
+## Spuštění na počítači
+
+V `src/config/.env` je jen `BASE_URL` (vzor `.env.example`). Klíč PageSpeed na disku neleží: testy rychlosti dostanou `PAGESPEED_API_KEY` z Bitwarden Secrets Manageru jen na dobu běhu, přes spouštěč `bws-run`:
+
+```powershell
+powershell -NoProfile -File C:\git\tools\bws-run\run.ps1 -Only PAGESPEED_API_KEY -Project menestarosti -Command "npm run test:smoke"
+```
+
+Testy bez měření rychlosti klíč nepotřebují a jdou spustit přímo (`npm run test:smoke`). V GitHub Actions jde klíč z GitHub Secrets.
 
 ## Podklady
 
