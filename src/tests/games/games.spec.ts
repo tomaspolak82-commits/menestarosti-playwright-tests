@@ -1,13 +1,18 @@
 import { test, expect } from '../../fixtures';
 import { games } from '../../config/data/games';
+import { settings } from '../../config/settings';
+import { politeHead } from '../../helpers/polite-request';
 
 const puzzle = games.puzzle;
 
 test.describe('US-010: Games', () => {
-  test('AK1: games page offers both games', { tag: ['@smoke', '@full'] }, async ({ gamesPage }) => {
+  test('AK1: games page offers every game and each link works', { tag: ['@smoke', '@full'] }, async ({ gamesPage, request }) => {
     await gamesPage.open();
-    await expect(gamesPage.puzzleLink).toBeVisible();
-    await expect(gamesPage.scamGameLink).toBeVisible();
+    for (const game of games.catalogue) {
+      await expect.soft(gamesPage.gameLink(game.path), `link to ${game.name}`).toBeVisible();
+      const response = await politeHead(request, new URL(game.path, settings.baseURL).href);
+      expect.soft(response.status(), `${game.name} page ${game.path}`).toBe(200);
+    }
   });
 
   test('AK2: puzzle loads with difficulties 3 to 6 and the image categories', { tag: ['@smoke', '@full'] }, async ({ puzzlePage }) => {

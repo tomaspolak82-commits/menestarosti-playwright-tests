@@ -3,6 +3,15 @@ import { site } from './site';
 
 // Expected texts of the games (US-010). The requirement names the behaviour, these are the exact texts.
 export const games = {
+  // Every game the games page offers (US-010 AK1, changed 2026-12-11): name and the page its link leads to.
+  catalogue: [
+    { name: 'Osmisměrka', path: '/osmismerka/' },
+    { name: 'Pexeso pojmů', path: '/pexeso-pojmu/' },
+    { name: 'Piškvorky', path: '/piskvorky/' },
+    { name: 'Poznej podvod', path: pages.scamGame },
+    { name: 'Šibenice', path: '/sibenice/' },
+    { name: 'Skládací puzzle', path: pages.puzzle },
+  ],
   puzzle: {
     path: pages.puzzle,
     frameTitle: 'Skládačka',
