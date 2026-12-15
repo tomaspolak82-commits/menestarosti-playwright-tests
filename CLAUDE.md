@@ -12,7 +12,7 @@ Communication with Tomáš in Czech; code, file names, commit messages and code 
 ## Structure
 
 ```
-.github/workflows/   smoke.yml, full.yml, weekly.yml (schedule, not push) – not created yet
+.github/workflows/   smoke.yml (daily); full.yml, weekly.yml (schedule, not push) – not created yet
 requirements/        US-xxx.md – the only source of requirements
 docs/                plan, test plan, diagrams
 src/pages/           Page Objects: locators + actions of one page; components/ for shared parts (menu, footer)
@@ -101,5 +101,5 @@ If one locator or one message changed on the site, would more than one file need
 ## Hard limits
 
 - Never weaken or delete an assertion or change an expected result without Tomáš's approval.
-- Commit, push, creating issues or anything public only after Tomáš's OK.
+- Make the local commit for a finished task yourself (global rule). Push, creating issues or anything public only after Tomáš's OK.
 - Pinned dependency versions; upgrades only proposed, never done without approval.
