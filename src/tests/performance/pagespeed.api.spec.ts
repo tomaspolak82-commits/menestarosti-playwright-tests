@@ -38,9 +38,15 @@ test.describe('US-003: Homepage speed on mobile', { tag: '@smoke' }, () => {
     expect(homepage.score).toBeGreaterThanOrEqual(perf.homepageMinScore);
   });
 
-  test('AK2: largest contentful paint is within the limit (known issue)', async () => {
-    test.fail(true, knownIssues.homepageMobileLcp.ref);
-    expect(homepage.lcpMs).toBeLessThanOrEqual(perf.lcpMaxMs);
+  // Not test.fail(): the value fluctuates around the limit, so the test would fail on every day the limit is met
+  // and serial mode would skip the layout shift test. Over the limit = warning in the report.
+  test('AK2: largest contentful paint is measured, over the limit is only a warning (known issue)', async () => {
+    expect(homepage.lcpMs, 'PageSpeed returned an LCP value').toBeGreaterThan(0);
+    const overLimit = [homepage.lcpMs].filter((lcpMs) => lcpMs > perf.lcpMaxMs);
+    reportWarning(
+      'LCP over the limit',
+      overLimit.map((lcpMs) => `LCP ${Math.round(lcpMs)} ms, limit ${perf.lcpMaxMs} ms; ${knownIssues.homepageMobileLcp.ref}`),
+    );
   });
 
   test('AK2: layout shift is within the limit', async () => {

@@ -9,6 +9,15 @@
 - **Struktura a pravidla projektu (2026-10-16):** Tomáš dodal pravidla (Playwright + TypeScript, DRY, `src/pages|helpers|utils|data|config`, `requirements/` s user stories). Upravená verze půjde do `CLAUDE.md` repa. Odchylky od šablony: tři workflow podle času místo `tests.yml` na push, k tomu `docs/`, `CLAUDE.md`, `.mcp.json`, šablona bug reportu.
 - **Nález (neověřeno v prohlížeči):** úvodní stránka načítá Google tag `GT-KFT2ZZ39` (Site Kit) a v HTML není žádný cookie banner ani režim souhlasu. Ověřit v prohlížeči.
 
+### Stav 2026-12-21: známá chyba LCP je jen varování
+
+- **Rozhodnutí (zadal Tomáš):** e-mail z GitHubu má chodit jen při skutečném problému webu. Překročení limitu LCP úvodní stránky na mobilu (US-003 AK2, nález 11) je proto varování v reportu a běh neshodí. Limit 2500 ms se nemění.
+- **Proč:** hodnota kolísá kolem limitu. Test označený `test.fail()` shodil běh 49826386058 (2026-12-16) právě tím, že limit splnil („Expected to fail, but passed“), a sériový režim pak přeskočil kontrolu posunu obsahu (CLS).
+- **Co běh dál shodí:** skóre pod spodní hranicí, CLS nad limitem, chyba PageSpeed a nově i chybějící hodnota LCP (`test.fail()` ji skrýval).
+- **Mez řešení:** výrazné zhoršení samotného LCP běh neshodí, zachytí ho jen varování a nepřímo skóre (AK1).
+- **Ověřeno** napodobenou odpovědí PageSpeed bez dotazu na web: LCP 2400, 2500 a 3000 ms → běh prošel a CLS se zkontroloval, varování jen u 3000 ms; chybějící LCP → selhání; CLS 0,3 → selhání.
+- **Kdy přehodnotit:** po zrychlení úvodní stránky, až bude LCP v reportech trvale pod limitem. Pak vrátit pevnou kontrolu limitu.
+
 ### Stav 2026-11-30: návrh zkoušky kontrolorů textu
 
 - Nový plán `docs/checker-eval-plan.md`: zkouška AI kontrolorů `listening-checker` a `fact-checker` nasazenými chybami. Je to návrh a čeká na Tomášovo schválení (milník M0 v plánu). Soubor zatím není commitnutý.
@@ -28,7 +37,7 @@
 
 #### Zbývá dořešit
 
-1. **LCP (nález 11):** pár dní sbírat hodnoty z reportů, pak rozhodnout: kontrolu LCP v denním běhu dočasně přeskočit (můj návrh), nebo nechat. Do té doby může být ranní běh červený ve dny, kdy LCP limit splní („Expected to fail, but passed“).
+1. **LCP (nález 11):** vyřešeno 2026-12-21, viz oddíl „známá chyba LCP je jen varování“ výše.
 2. **Skóre a CLS blízko hranic** (79 vs. 77, 0,085 vs. 0,1): sledovat v reportech, hrozí kolísavě červené běhy i tady.
 3. **Upozornění na selhání:** e-mail o prvním (ručním) běhu nepřišel. Tomáš zkontroluje https://github.com/settings/notifications (oddíl Actions: e-mail, jen selhání, adresa). Ověřit po prvním ranním běhu.
 4. **První naplánovaný běh 2026-10-23:** ověřit, že v Actions je běh „Scheduled“.
@@ -180,7 +189,7 @@ Co jsem ověřil (2026-10-14):
 | Upozornění | e-mail od GitHubu |
 | Repo | veřejné `tomaspolak82-commits/menestarosti-playwright-tests` (vytvořeno 2026-10-16, popis + štítky), místní složka zůstává `C:\git\menestarosti-tests`, TypeScript |
 | Formulář | jen bez odeslání |
-| Známé chyby | issue + test jako očekávané selhání |
+| Známé chyby | issue + test jako očekávané selhání; hodnota kolísající kolem limitu (LCP) jen jako varování (2026-12-21) |
 | Výsledky | odznak v README + report na GitHub Pages |
 | Podklady | testovací plán, user stories s AK v `requirements/US-xxx.md` (místo ručních test casů, DRY), testy odkazují na US/AK, přehled pokrytí generovaný z `npx playwright test --list` (ověřit), bug reporty jako issues se `severity:` a `priority:` |
 | Znalostní databáze | `10-projects/menestarosti/docs/automated-tests.md` (co, kdy, kde výsledky, odkaz na repo) + řádek v README a CLAUDE.md projektu (ukázat před úpravou); výsledky jen v repu |

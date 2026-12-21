@@ -95,6 +95,7 @@ Pořadí určuje, co se testuje nejdřív a nejdůkladněji. Při nedostatku ča
 ### Známé chyby a nestabilní testy
 
 - Známá a ještě neopravená chyba má issue a test je označený jako očekávané selhání. Až se chyba opraví, test na to upozorní a označení se odstraní.
+- Výjimka: když naměřená hodnota známé chyby kolísá kolem limitu (rychlost hlavního obsahu, LCP), překročení je jen varování v reportu a běh kvůli němu neselže. Očekávané selhání by běh shodilo pokaždé, když hodnota limit splní.
 - Test, který jednou projde a jednou ne bez změny webu, je chyba testu, ne webu. V automatickém běhu se neúspěšný test jednou zopakuje a uloží se podrobný záznam (trace) pro rozbor. Opakované selhání se neschovává, ale opravuje.
 
 ## 5. Prostředí

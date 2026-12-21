@@ -1,5 +1,5 @@
 {
-  "_comment": "Known site bugs. Tests for them are marked test.fail() until fixed. ref = finding / issue.",
+  "_comment": "Known site bugs. Tests for them are marked test.fail() until fixed; homepageMobileLcp is only a warning (fluctuating value). ref = finding / issue.",
   "h1Count": [
     {
       "path": "/about-us/",
@@ -46,7 +46,7 @@
     }
   ],
   "homepageMobileLcp": {
-    "ref": "finding #11: homepage mobile LCP about 3.0 s (limit 2.5 s), pending decision"
+    "ref": "finding #11: homepage mobile LCP about 3.0 s (limit 2.5 s), fluctuates around the limit"
   },
   "mediumFontPreset": [
     {

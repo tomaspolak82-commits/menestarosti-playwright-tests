@@ -39,6 +39,7 @@ Security checks and visitor statistics are NOT in this public repo (private repo
 - Suites are tags, not folders: `@smoke` (daily), `@full` (Tue/Fri, after new article). A test can have both.
 - Unclear or contradictory requirement: do not invent behaviour. Mark `test.fixme()` with the AK reference and list the question in the summary.
 - Known site bug: GitHub issue + `test.fail()` with the issue link. `fixme` = unclear requirement, `fail` = known bug.
+  Exception: a known issue whose measured value fluctuates around the limit is a warning (`reportWarning`), not `test.fail()`; the test still fails when the value is missing. Reason: `docs/plan.md`, 2026-12-21.
 - AK values (limits, expected texts, addresses) are intentionally in both the requirement and `src/config/data/`: the requirement for people, the data for tests. When one changes, update both in the same commit.
 
 ## Locators and Page Objects
